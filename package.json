@@ -1,0 +1,23 @@
+{
+  "name": "instagram-reels-scraper",
+  "version": "1.0.0",
+  "description": "Full-stack Instagram Content & Reels Scraper Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.3.0"
+  },
+  "keywords": [
+    "instagram",
+    "reels",
+    "scraper",
+    "puppeteer",
+    "automation",
+    "media-downloader"
+  ],
+  "author": "",
+  "license": "MIT"
+}

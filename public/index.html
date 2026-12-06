@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaHarvest | Complete Instagram & Reels Scraper</title>
+  <meta name="description" content="High-performance tool for scraping complete Instagram profile content, reels, video streams, captions, and metrics in one go.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Gradient Glow Background -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">InstaHarvest<span class="badge-pro">PRO</span></span>
+          <span class="brand-subtitle">One-Click Reels & Profile Scraper</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="view-switcher" id="viewSwitcher">
+          <button type="button" class="view-tab active" data-view="single">🔍 Single Account</button>
+          <button type="button" class="view-tab" data-view="watchlist">
+            📡 Multi-Account Feed
+            <span class="nav-badge" id="watchlistCountBadge">0</span>
+          </button>
+        </div>
+        <div class="engine-status" id="engineStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Headless Chrome Engine Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="singleAccountView">
+    <!-- Hero / Search Console Section -->
+    <section class="search-section">
+      <div class="section-badge">Fast • Direct Media Extraction • Batch Export</div>
+      <h1 class="hero-title">Scrape Instagram Content <span class="gradient-text">In One Go</span></h1>
+      <p class="hero-desc">Enter any public Instagram username to instantly extract complete profile metrics, reels, post captions, thumbnails, and direct MP4 video streams.</p>
+
+      <form id="scrapeForm" class="search-card">
+        <div class="input-row">
+          <div class="username-wrapper">
+            <span class="input-prefix">@</span>
+            <input type="text" id="usernameInput" placeholder="Enter username (e.g. nasa, natgeo, leomessi)" autocomplete="off" required>
+            <button type="button" class="clear-btn" id="clearBtn" title="Clear input" style="display:none;">&times;</button>
+          </div>
+          <button type="submit" id="submitBtn" class="primary-btn">
+            <span class="btn-text">Scrape Whole Content</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+            <div class="spinner" style="display:none;"></div>
+          </button>
+        </div>
+
+        <!-- Mode & Limit Filters -->
+        <div class="options-row">
+          <div class="filter-group">
+            <span class="filter-label">Extraction Target:</span>
+            <div class="radio-pills" id="modePills">
+              <label class="pill active">
+                <input type="radio" name="mode" value="all" checked>
+                <span>🎬 All Content (Reels + Posts)</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="mode" value="reels">
+                <span>⚡ Reels Only</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Item Limit:</span>
+            <select id="limitSelect" class="styled-select">
+              <option value="12">12 Items (Fastest)</option>
+              <option value="24" selected>24 Items (Recommended)</option>
+              <option value="48">48 Items (Deep Scan)</option>
+              <option value="100">100 Items (Archive)</option>
+              <option value="all">All Posts (Whole Account)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Demo Profiles -->
+        <div class="quick-tags">
+          <span class="quick-title">Quick Demos:</span>
+          <button type="button" class="tag-btn" data-user="anshaggarwals">@anshaggarwals</button>
+          <button type="button" class="tag-btn" data-user="nasa">@nasa</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live Progress Console (Hidden by default) -->
+    <section id="progressSection" class="progress-section" style="display:none;">
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-indicator">
+            <div class="pulsing-radar"></div>
+            <span class="step-title" id="currentStepText">Connecting to Instagram...</span>
+          </div>
+          <span class="percent-badge" id="percentBadge">0%</span>
+        </div>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+        </div>
+
+        <div class="terminal-log-wrapper">
+          <div class="terminal-header">
+            <span>Live Extraction Log Stream</span>
+            <span class="terminal-live-tag">LIVE</span>
+          </div>
+          <div class="terminal-box" id="terminalBox">
+            <div class="log-line info">[INIT] Standby for target username...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Banner (Hidden by default) -->
+    <div id="errorCard" class="error-card" style="display:none;">
+      <div class="error-icon">⚠️</div>
+      <div class="error-content">
+        <h4 id="errorTitle">Extraction Notice</h4>
+        <p id="errorMessage"></p>
+      </div>
+      <button type="button" class="error-close" id="errorClose">&times;</button>
+    </div>
+
+    <!-- Scraped Results Container (Hidden until scrape complete) -->
+    <section id="resultsSection" class="results-section" style="display:none;">
+      <!-- Profile Showcase Card -->
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar-container">
+          <div class="avatar-ring">
+            <img id="profileAvatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Profile Avatar" class="profile-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' fill=\'%23888\'><rect width=\'100%\' height=\'100%\' fill=\'%231e293b\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2394a3b8\' font-size=\'32\'>IG</text></svg>'">
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="profile-name-row">
+            <h2 id="profileFullName" class="profile-fullname">User Name</h2>
+            <span id="profileVerified" class="verified-icon" title="Verified Account" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="#0095F6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </span>
+            <span id="profileUsername" class="profile-username">@username</span>
+          </div>
+          <p id="profileBio" class="profile-bio">Bio description...</p>
+          <div class="profile-stats-grid">
+            <div class="stat-box">
+              <span class="stat-number" id="statFollowers">0</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="statFollowing">0</span>
+              <span class="stat-label">Following</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="statPosts">0</span>
+              <span class="stat-label">Total Posts</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="statScraped">0</span>
+              <span class="stat-label">Scraped Items</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-action-links">
+          <a id="profileDirectLink" href="#" target="_blank" rel="noopener" class="profile-link-btn">
+            <span>View on Instagram</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Action & Filter Bar -->
+      <div class="toolbar-card">
+        <div class="toolbar-left">
+          <div class="search-filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="captionSearchInput" placeholder="Filter in captions or tags...">
+          </div>
+          <div class="type-tabs" id="typeTabs">
+            <button class="tab-btn active" data-type="all">All (<span id="countAll">0</span>)</button>
+            <button class="tab-btn" data-type="reel">🎬 Reels (<span id="countReels">0</span>)</button>
+            <button class="tab-btn" data-type="post">📸 Posts (<span id="countPosts">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="sort-select-wrapper">
+            <span class="sort-label">Sort:</span>
+            <select id="sortSelect" class="styled-select-sm">
+              <option value="default">Default Order</option>
+              <option value="views">Most Views</option>
+              <option value="likes">Most Likes</option>
+              <option value="newest">Newest Scraped</option>
+            </select>
+          </div>
+          <div class="export-dropdown">
+            <button type="button" class="export-btn" id="exportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export Dataset</span>
+            </button>
+            <div class="export-menu" id="exportMenu" style="display:none;">
+              <button type="button" id="exportJsonBtn">Export as JSON</button>
+              <button type="button" id="exportCsvBtn">Export as CSV / Excel</button>
+              <button type="button" id="copyLinksBtn">Copy All Media URLs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media Items Grid -->
+      <div class="media-grid" id="mediaGrid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- No items found state -->
+      <div id="noMatchBox" class="no-match-box" style="display:none;">
+        <p>No content matches your search filter.</p>
+      </div>
+    </section>
+    </div><!-- /singleAccountView -->
+
+    <!-- Multi-Account Auto-Feed View -->
+    <section id="watchlistView" class="watchlist-view" style="display:none;">
+      <div class="search-section" style="margin-bottom: 24px;">
+        <div class="section-badge">Automated Multi-Account Aggregation • Viral Score Ranking</div>
+        <h1 class="hero-title">Multi-Account <span class="gradient-text">Viral Feed</span></h1>
+        <p class="hero-desc">Track multiple Instagram accounts in one place. Videos are automatically scraped on your schedule and ranked by Viral Score, Views, Likes, and Comments.</p>
+
+        <div class="search-card watchlist-control-card">
+          <form id="watchlistAddForm" class="input-row">
+            <div class="username-wrapper">
+              <span class="input-prefix">@</span>
+              <input type="text" id="watchlistUsernameInput" placeholder="Add account to watchlist (e.g. anshaggarwals, brianmark)" autocomplete="off" required>
+            </div>
+            <button type="submit" id="watchlistAddBtn" class="primary-btn">
+              <span class="btn-text">+ Add Account</span>
+            </button>
+          </form>
+
+          <div class="watchlist-accounts-wrap">
+            <div class="watchlist-accounts-header">
+              <span class="filter-label">Tracked Accounts (<span id="wlAccountCount">0</span>):</span>
+              <span class="wl-schedule-meta" id="wlScheduleMeta">Next sync: Not scheduled</span>
+            </div>
+            <div class="watchlist-accounts-list" id="watchlistAccountsList">
+              <span class="wl-empty-hint">No accounts added yet. Add accounts above to start aggregating videos.</span>
+            </div>
+          </div>
+
+          <div class="options-row wl-controls-row">
+            <div class="filter-group">
+              <span class="filter-label">Auto-Scrape Every:</span>
+              <select id="watchlistIntervalSelect" class="styled-select">
+                <option value="1">Every 1 Hour</option>
+                <option value="3">Every 3 Hours</option>
+                <option value="6" selected>Every 6 Hours</option>
+                <option value="12">Every 12 Hours</option>
+                <option value="24">Every 24 Hours</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Videos / Account:</span>
+              <select id="watchlistLimitSelect" class="styled-select">
+                <option value="12" selected>12 Videos</option>
+                <option value="24">24 Videos</option>
+                <option value="48">48 Videos</option>
+              </select>
+            </div>
+
+            <label class="wl-toggle-label">
+              <input type="checkbox" id="watchlistAutoToggle" checked>
+              <span>Auto-Sync Enabled</span>
+            </label>
+
+            <button type="button" id="watchlistSyncBtn" class="primary-btn wl-sync-btn">
+              <span class="btn-text">↻ Sync All Now</span>
+              <div class="spinner" style="display:none;"></div>
+            </button>
+          </div>
+
+          <div id="watchlistSyncBanner" class="wl-sync-banner" style="display:none;">
+            <div class="pulsing-radar"></div>
+            <span id="watchlistSyncText">Syncing accounts...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Feed Toolbar -->
+      <div class="toolbar-card">
+        <div class="toolbar-left">
+          <div class="search-filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="wlSearchInput" placeholder="Search captions or @account...">
+          </div>
+          <div class="sort-select-wrapper">
+            <span class="sort-label">Account:</span>
+            <select id="wlAccountFilter" class="styled-select-sm">
+              <option value="all">All Accounts</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="sort-select-wrapper">
+            <span class="sort-label">Sort by:</span>
+            <select id="wlSortSelect" class="styled-select-sm">
+              <option value="viral">🔥 Viral Score</option>
+              <option value="views">▶ Most Views</option>
+              <option value="likes">❤️ Most Likes</option>
+              <option value="comments">💬 Most Comments</option>
+              <option value="newest">🕒 Newest Uploaded</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Multi-Account Grid -->
+      <div class="media-grid" id="watchlistGrid"></div>
+
+      <div id="wlEmptyBox" class="no-match-box" style="display:none;">
+        <p>No videos in your multi-account feed yet. Add accounts and click <strong>Sync All Now</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cinema Reel Video Player Modal -->
+  <div id="videoModal" class="video-modal" style="display:none;">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-container">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <div class="modal-body">
+        <div class="modal-video-panel">
+          <div class="video-wrapper">
+            <video id="modalVideoPlayer" controls autoplay loop playsinline></video>
+            <div class="video-loading-spinner" id="modalVideoSpinner" style="display:none;">
+              <div class="spinner-ring"></div>
+              <span>Fetching direct HD MP4 stream...</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-meta-panel">
+          <div class="modal-user-header">
+            <img id="modalAvatar" src="" class="modal-avatar" alt="Avatar">
+            <div class="modal-user-info">
+              <h4 id="modalUsername">@username</h4>
+              <span id="modalMediaType" class="modal-media-tag">Reel</span>
+            </div>
+          </div>
+          <div class="modal-stats-row">
+            <div class="modal-stat-item">
+              <span class="m-icon">▶</span>
+              <span id="modalViews">0</span>
+            </div>
+            <div class="modal-stat-item">
+              <span class="m-icon">❤️</span>
+              <span id="modalLikes">—</span>
+            </div>
+            <div class="modal-stat-item">
+              <span class="m-icon">💬</span>
+              <span id="modalComments">—</span>
+            </div>
+          </div>
+          <div class="modal-caption-box">
+            <p id="modalCaption"></p>
+          </div>
+          <div class="modal-actions-bar">
+            <a id="modalDownloadMp4" href="#" download class="modal-action-btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Video (MP4)</span>
+            </a>
+            <a id="modalInstagramLink" href="#" target="_blank" rel="noopener" class="modal-action-btn secondary">
+              <span>Open on Instagram</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast-box" style="display:none;"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
